@@ -63,6 +63,7 @@ class MapLibreMap extends StatefulWidget {
     ],
     this.foregroundLoadColor = Colors.transparent,
     this.translucentTextureSurface = false,
+    this.androidHostingMode = AndroidPlatformViewHostingMode.VD,
   })  : assert(
           myLocationRenderMode == MyLocationRenderMode.normal ||
               myLocationEnabled,
@@ -261,14 +262,9 @@ class MapLibreMap extends StatefulWidget {
   /// * All fade/transition animations have completed
   final OnMapIdleCallback? onMapIdle;
 
-  /// Set `MapLibreMap.useHybridComposition` to `false` in order use Virtual-Display
-  /// (better for Android 9 and below but may result in errors on Android 12)
-  /// or leave it `true` (default) to use Hybrid composition (Slower on Android 9 and below).
-  static bool get useHybridComposition =>
-      MapLibreMethodChannel.useHybridComposition;
-
-  static set useHybridComposition(bool useHybridComposition) =>
-      MapLibreMethodChannel.useHybridComposition = useHybridComposition;
+  /// Controls the way the underlying MapView is being hosted by Flutter on Android.
+  /// This setting has no effect on iOS.
+  final AndroidPlatformViewHostingMode androidHostingMode;
 
   @override
   State createState() => _MapLibreMapState();
@@ -297,7 +293,7 @@ class _MapLibreMapState extends State<MapLibreMap> {
       if (widget.webPreserveDrawingBuffer != null)
         'webPreserveDrawingBuffer': widget.webPreserveDrawingBuffer,
     };
-    return _maplibrePlatform.buildView(
+    return _maplibrePlatform.buildView(widget.androidHostingMode,
         creationParams, onPlatformViewCreated, widget.gestureRecognizers);
   }
 

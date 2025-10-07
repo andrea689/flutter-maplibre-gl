@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## UNRELEASED
+
+* Replaced `MapLibreMap.useHybridComposition` with `androidHostingMode` constructor parameter to `MapLibreMap`. Use this to change the way platform MapView is being hosted by Flutter on Android. This changes the way map view is composited with Flutter UI, read more on this in [Android Platform Views](https://github.com/flutter/flutter/wiki/Android-Platform-Views) guide from the Flutter team.
+`MapLibreMap.useHybridComposition = false` equivale a `AndroidPlatformViewHostingMode.VD` (default value), mentre `MapLibreMap.useHybridComposition = true` equivale a `AndroidPlatformViewHostingMode.TLHC_VD`
+
+## UNRELEASED
+
+* Replaced `MapLibreMap.useHybridComposition` with the `androidHostingMode` constructor parameter in `MapLibreMap`.  
+  Controls how the platform `MapView` is hosted by Flutter on Android. See the [Android Platform Views](https://github.com/flutter/flutter/wiki/Android-Platform-Views) guide for more details.  
+
+### Breaking Changes
+  * `MapLibreMap.useHybridComposition = false` → `MapLibreMap(androidHostingMode: AndroidPlatformViewHostingMode.VD)` *(default)*  
+  * `MapLibreMap.useHybridComposition = true` → `MapLibreMap(androidHostingMode: AndroidPlatformViewHostingMode.TLHC_VD)`
+
+
 ## [0.24.0](https://github.com/maplibre/flutter-maplibre-gl/compare/v0.23.0...v0.24.0)
 > **Note**: This release has breaking changes.\
 > We apologize for the quick change in 0.24.0: this version definitively stabilizes the signatures of feature interaction callbacks.
